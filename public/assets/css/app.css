@@ -1,0 +1,372 @@
+/* ============================================================
+   FinancePro — Estilos Principais
+   ============================================================ */
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #1a1f2e;
+    --sidebar-text: #a9b4c7;
+    --sidebar-active: #0d6efd;
+    --topbar-height: 60px;
+    --transition: all .2s ease;
+    --table-head-bg: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+    --table-border: #e8edf5;
+    --table-row-hover: #f7faff;
+}
+
+/* ============================================================
+   Layout Base
+   ============================================================ */
+body {
+    background-color: #f4f6fb;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    z-index: 1000;
+    overflow-y: auto;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    padding: 1.25rem 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-brand i {
+    color: var(--sidebar-active);
+    font-size: 1.4rem;
+}
+
+.sidebar-nav {
+    padding: .75rem 0;
+    flex: 1;
+}
+
+.sidebar-nav .nav-link {
+    color: var(--sidebar-text);
+    padding: .65rem 1.5rem;
+    border-radius: 0;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    transition: var(--transition);
+}
+
+.sidebar-nav .nav-link i {
+    font-size: 1rem;
+    width: 20px;
+}
+
+.sidebar-nav .nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+.sidebar-nav .nav-link.active {
+    color: #fff;
+    background: var(--sidebar-active);
+    border-right: 3px solid #fff;
+}
+
+/* ============================================================
+   Main Content
+   ============================================================ */
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: var(--transition);
+}
+
+/* ============================================================
+   Top Navbar
+   ============================================================ */
+.top-navbar {
+    height: var(--topbar-height);
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+.sidebar-toggle {
+    border: none;
+    color: #555;
+    background: transparent;
+}
+
+.sidebar-toggle:hover {
+    color: var(--sidebar-active);
+}
+
+/* ============================================================
+   Cards de Estatísticas
+   ============================================================ */
+.stat-card {
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.12) !important;
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Auth
+   ============================================================ */
+.auth-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d6efd 0%, #1a1f2e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.25);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0d6efd;
+    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+/* ============================================================
+   Avatar
+   ============================================================ */
+.avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #0d6efd;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================
+   Dark Mode
+   ============================================================ */
+[data-bs-theme="dark"] body,
+body.dark-mode {
+    background-color: #111827;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .top-navbar,
+body.dark-mode .top-navbar {
+    background: #1f2937;
+    border-bottom-color: #374151;
+}
+
+[data-bs-theme="dark"] .card,
+body.dark-mode .card {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .table,
+body.dark-mode .table {
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .table-light th,
+body.dark-mode .table-light th {
+    background: #374151;
+    color: #e5e7eb;
+    border-color: #4b5563;
+}
+
+[data-bs-theme="dark"] .table-responsive,
+body.dark-mode .table-responsive {
+    background: #1f2937;
+    border-color: #364152;
+}
+
+[data-bs-theme="dark"] .table thead th,
+body.dark-mode .table thead th {
+    color: #d7dfec;
+    border-bottom-color: #475569;
+    background: linear-gradient(180deg, #2f3a4d 0%, #263041 100%);
+}
+
+[data-bs-theme="dark"] .table tbody td,
+body.dark-mode .table tbody td {
+    color: #e5e7eb;
+    border-bottom-color: #364152;
+}
+
+[data-bs-theme="dark"] .table-hover tbody tr:hover,
+body.dark-mode .table-hover tbody tr:hover {
+    background-color: #2a3649;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .input-group-text,
+body.dark-mode .input-group-text {
+    background-color: #4b5563;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .auth-card,
+body.dark-mode .auth-card {
+    background: #1f2937;
+    color: #e5e7eb;
+}
+
+/* ============================================================
+   Responsividade
+   ============================================================ */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+/* ============================================================
+   Utilitários
+   ============================================================ */
+/* Tabelas */
+.table-responsive {
+    border: 1px solid var(--table-border);
+    border-radius: .85rem;
+    overflow: hidden;
+    background: #fff;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead.table-light,
+.table thead {
+    background: var(--table-head-bg);
+}
+
+.table thead th {
+    font-weight: 700;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #41516b;
+    border-bottom: 1px solid #d9e4f7;
+    padding: .9rem .95rem;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: .88rem .95rem;
+    border-bottom: 1px solid var(--table-border);
+    vertical-align: middle;
+    color: #1f2a37;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-hover tbody tr {
+    transition: background-color .18s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--table-row-hover);
+}
+
+.table .badge {
+    font-weight: 700;
+    letter-spacing: .02em;
+    border-radius: 999px;
+    padding: .4rem .58rem;
+}
+
+.table td .btn.btn-sm {
+    border-radius: .6rem;
+    min-width: 2rem;
+}
+
+.card {
+    border-radius: .75rem;
+    overflow: hidden;
+}
+
+.btn {
+    border-radius: .5rem;
+}
+
+.alert {
+    border-radius: .75rem;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #adb5bd; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6c757d; }

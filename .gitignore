@@ -1,0 +1,21 @@
+# Uploaded files
+public/uploads/
+
+# Vendor (Composer)
+vendor/
+
+# Environment
+.env
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
